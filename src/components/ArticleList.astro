@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  heading?: string;
+}
+
+const { posts, heading = '新着記事' } = Astro.props;
+---
+
+<section aria-labelledby="article-heading">
+  <div class="mb-4 flex items-end justify-between gap-3">
+    <h2 id="article-heading" class="font-serif text-2xl text-navy">{heading}</h2>
+    <p class="text-sm text-muted"><span id="article-count">{posts.length}</span>件</p>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {posts.map((post) => <ArticleCard post={post} />)}
+  </div>
+  <p id="search-empty" hidden class="mt-4 rounded-2xl bg-sand px-4 py-6 text-center text-navy">
+    該当する記事がまだありません。別の言葉で探すか、カテゴリからどうぞ。
+  </p>
+</section>

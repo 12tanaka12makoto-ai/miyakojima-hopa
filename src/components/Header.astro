@@ -1,0 +1,50 @@
+---
+import { categories, site } from '../data/site';
+
+interface Props {
+  showSearch?: boolean;
+  showCategories?: boolean;
+}
+
+const { showSearch = false, showCategories = true } = Astro.props;
+---
+
+<header class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+    <a href="/" class="flex min-w-0 items-center gap-2.5">
+      <span class="grid h-10 w-10 flex-none place-items-center rounded-2xl bg-navy text-lg font-serif text-white" aria-hidden="true">ホ</span>
+      <span class="min-w-0">
+        <span class="block font-serif text-lg leading-tight text-navy">{site.name}</span>
+        <span class="block truncate text-xs text-muted">都島区の暮らしナビ</span>
+      </span>
+    </a>
+    {
+      showSearch && (
+        <form action="/" method="get" role="search" class="ml-auto hidden min-w-0 flex-1 sm:block sm:max-w-xs">
+          <label class="sr-only" for="header-search">記事を検索</label>
+          <input
+            id="header-search"
+            type="search"
+            name="q"
+            placeholder="記事を検索"
+            class="w-full rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none"
+          />
+        </form>
+      )
+    }
+  </div>
+  {
+    showCategories && (
+      <nav aria-label="カテゴリ" class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pb-3">
+        {categories.map((category) => (
+          <a
+            href={`/category/${category.slug}`}
+            class="flex-none rounded-full border border-line bg-white px-3 py-1.5 text-sm text-navy hover:border-green hover:bg-green-soft"
+          >
+            {category.name}
+          </a>
+        ))}
+      </nav>
+    )
+  }
+</header>

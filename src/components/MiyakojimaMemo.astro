@@ -1,0 +1,16 @@
+---
+interface Props {
+  memo?: string;
+}
+
+const { memo } = Astro.props;
+---
+
+{
+  memo && (
+    <aside class="miyakojima-memo" aria-label="都島区メモ">
+      <p class="miyakojima-memo-label">都島区メモ</p>
+      <p>{memo}</p>
+    </aside>
+  )
+}

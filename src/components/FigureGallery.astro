@@ -1,0 +1,41 @@
+---
+interface Figure {
+  src: string;
+  alt: string;
+  caption: string;
+  kind: 'comic' | 'diagram';
+}
+
+interface Props {
+  figures: Figure[];
+}
+
+const { figures } = Astro.props;
+const label = { comic: '4コマ', diagram: '図解' };
+---
+
+{
+  figures.length > 0 && (
+    <section aria-label="図解と4コマ" class="mt-10">
+      <h2 class="font-serif text-2xl text-navy">図解・4コマ</h2>
+      <p class="mt-1 text-sm text-muted">手続きの流れや、近所のあるあるを絵でたどります。</p>
+      <div class="mt-4 grid gap-4">
+        {figures.map((figure) => (
+          <figure class:list={['figure-frame', figure.kind === 'comic' && 'comic-frame']}>
+            <div class:list={[figure.kind === 'comic' && 'overflow-x-auto']}>
+              <img
+                src={figure.src}
+                alt={figure.alt}
+                class:list={['w-full', figure.kind === 'comic' && 'min-w-[680px] sm:min-w-0']}
+              />
+            </div>
+            <figcaption>
+              <span class="figure-kind">{label[figure.kind]}</span>
+              <span>{figure.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-label="図書館に寄る4コマ">
+  <rect width="920" height="280" fill="#f7faf8"/>
+  <g font-family="Noto Sans JP, sans-serif" font-size="13" fill="#16324f">
+    <g>
+      <rect x="16" y="16" width="210" height="210" rx="16" fill="#fff" stroke="#16324f" stroke-width="3"/>
+      <circle cx="92" cy="108" r="16" fill="#f3d2b5"/>
+      <circle cx="132" cy="96" r="20" fill="#f3d2b5"/>
+      <path d="M78 130h28v36H78z" fill="#16324f"/>
+      <path d="M116 124h34v42h-34z" fill="#1c7a5a"/>
+      <text x="40" y="204">下校後、祖父母と合流</text>
+      <text x="36" y="252" font-weight="700">1 お迎え</text>
+    </g>
+    <g>
+      <rect x="242" y="16" width="210" height="210" rx="16" fill="#fff" stroke="#16324f" stroke-width="3"/>
+      <rect x="268" y="72" width="156" height="78" rx="8" fill="#e7f3ee" stroke="#1c7a5a"/>
+      <text x="300" y="116">図書館</text>
+      <text x="286" y="204">涼しい居場所へ</text>
+      <text x="270" y="252" font-weight="700">2 まずは建物</text>
+    </g>
+    <g>
+      <rect x="468" y="16" width="210" height="210" rx="16" fill="#fff" stroke="#16324f" stroke-width="3"/>
+      <rect x="500" y="70" width="18" height="70" fill="#16324f"/>
+      <rect x="528" y="70" width="18" height="70" fill="#1c7a5a"/>
+      <rect x="556" y="70" width="18" height="70" fill="#16324f"/>
+      <rect x="584" y="70" width="18" height="70" fill="#e7dcc8"/>
+      <text x="492" y="204">本を一冊ずつ選ぶ</text>
+      <text x="500" y="252" font-weight="700">3 棚の前</text>
+    </g>
+    <g>
+      <rect x="694" y="16" width="210" height="210" rx="16" fill="#fff" stroke="#16324f" stroke-width="3"/>
+      <rect x="724" y="120" width="150" height="16" rx="4" fill="#e7dcc8"/>
+      <circle cx="760" cy="100" r="14" fill="#f3d2b5"/>
+      <circle cx="830" cy="96" r="18" fill="#f3d2b5"/>
+      <text x="730" y="204">同じ席でそれぞれの時間</text>
+      <text x="730" y="252" font-weight="700">4 ひと休み</text>
+    </g>
+  </g>
+</svg>

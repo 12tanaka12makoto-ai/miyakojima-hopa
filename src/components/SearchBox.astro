@@ -1,0 +1,74 @@
+---
+interface Props {
+  initialQuery?: string;
+}
+
+const { initialQuery = '' } = Astro.props;
+---
+
+<form id="article-search-form" role="search" class="flex flex-col gap-2 sm:flex-row">
+  <label class="sr-only" for="article-search">キーワード検索</label>
+  <input
+    id="article-search"
+    type="search"
+    name="q"
+    value={initialQuery}
+    placeholder="キーワードで探す（例：転入届、水漏れ）"
+    class="min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-base shadow-sm outline-none placeholder:text-muted"
+  />
+  <button
+    type="submit"
+    class="min-h-12 rounded-2xl bg-green px-6 font-bold text-white hover:bg-green-deep"
+  >
+    検索
+  </button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#article-search-form');
+  const input = document.querySelector<HTMLInputElement>('#article-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  const empty = document.querySelector<HTMLElement>('#search-empty');
+  const heading = document.querySelector<HTMLElement>('#article-heading');
+  const count = document.querySelector<HTMLElement>('#article-count');
+
+  const normalize = (value: string) => value.toLowerCase().replace(/\s+/g, '');
+
+  const applyQuery = (raw: string) => {
+    const query = normalize(raw);
+    let visible = 0;
+    for (const card of cards) {
+      const haystack = normalize(card.dataset.search ?? '');
+      const matched = query.length === 0 || haystack.includes(query);
+      card.hidden = !matched;
+      if (matched) visible += 1;
+    }
+    if (empty) empty.hidden = visible !== 0;
+    if (count) count.textContent = String(visible);
+    if (heading) heading.textContent = query ? '検索結果' : '新着記事';
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const initial = params.get('q') ?? input?.value ?? '';
+  if (input && initial) input.value = initial;
+  applyQuery(initial);
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = input?.value ?? '';
+    const url = new URL(window.location.href);
+    if (query.trim()) url.searchParams.set('q', query.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    applyQuery(query);
+  });
+
+  input?.addEventListener('input', () => {
+    const query = input.value;
+    const url = new URL(window.location.href);
+    if (query.trim()) url.searchParams.set('q', query.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    applyQuery(query);
+  });
+</script>

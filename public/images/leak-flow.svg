@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="水漏れの連絡順">
+  <rect width="640" height="520" fill="#f7faf8"/>
+  <g font-family="Noto Sans JP, sans-serif" fill="#16324f" text-anchor="middle">
+    <rect x="145" y="24" width="350" height="68" rx="16" fill="#16324f"/>
+    <text x="320" y="64" fill="#fff" font-size="18">水が止まらない・広がる</text>
+    <path d="M320 92v24" stroke="#1c7a5a" stroke-width="3"/>
+    <rect x="145" y="120" width="350" height="68" rx="16" fill="#e7f3ee" stroke="#1c7a5a" stroke-width="2"/>
+    <text x="320" y="160" font-size="18">止水栓を閉める</text>
+    <path d="M320 188v24" stroke="#1c7a5a" stroke-width="3"/>
+    <rect x="70" y="220" width="230" height="84" rx="16" fill="#fff" stroke="#16324f" stroke-width="2"/>
+    <text x="185" y="254" font-size="16" font-weight="700">上の階から</text>
+    <text x="185" y="278" font-size="13">管理会社か大家へ</text>
+    <rect x="340" y="220" width="230" height="84" rx="16" fill="#fff" stroke="#16324f" stroke-width="2"/>
+    <text x="455" y="254" font-size="16" font-weight="700">自分の設備</text>
+    <text x="455" y="278" font-size="13">契約書の連絡先へ</text>
+    <path d="M185 304v28M455 304v28" stroke="#16324f" stroke-width="3"/>
+    <rect x="120" y="340" width="400" height="72" rx="16" fill="#fff" stroke="#1c7a5a" stroke-width="2"/>
+    <text x="320" y="382" font-size="16">写真・動画を残してから修理を依頼</text>
+    <rect x="120" y="432" width="400" height="60" rx="16" fill="#f6f0e6"/>
+    <text x="320" y="468" font-size="14">床や下の階に届く前に、タオルで応急</text>
+  </g>
+</svg>
